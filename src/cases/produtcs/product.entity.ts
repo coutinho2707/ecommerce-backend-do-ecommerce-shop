@@ -1,6 +1,7 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Brand } from "../brands/brand.entity";
 import { Category } from "../categories/category.entity";
+import { ProductPhoto } from "./product-photo.entity";
 
 @Entity('product')
 export class Product {
@@ -24,4 +25,7 @@ export class Product {
 
   @ManyToOne(() => Brand, {eager: true, nullable: true})
   brand: Brand;
+
+  @OneToMany(() => ProductPhoto, (photo) => photo.product, {eager: true, cascade: true})
+  photos: ProductPhoto[];
 }

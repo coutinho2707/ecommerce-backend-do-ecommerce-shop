@@ -19,6 +19,14 @@ export class CustomerService {
     return this.repository.findOneBy({id: id});
   }
 
+  findBySupabaseUid(supabaseUid: string): Promise<Customer | null> {
+    return this.repository.findOneBy({supabase_uid: supabaseUid});
+  }
+
+  findByEmail(email: string): Promise<Customer | null> {
+    return this.repository.findOneBy({email: email});
+  }
+
   save(customer: Customer): Promise<Customer> {
     return this.repository.save(customer);
   }

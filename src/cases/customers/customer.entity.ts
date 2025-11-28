@@ -6,6 +6,9 @@ export class Customer {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Column({nullable: false, unique: true})
+  supabase_uid: string;
+
   @Column({nullable: false})
   name: string;
 
@@ -14,6 +17,9 @@ export class Customer {
 
   @Column({length: 8, nullable: true})
   zipcode: string;
+
+  @Column({length: 255, nullable: false, unique: true})
+  email: string;
 
   @ManyToOne(() => City, {eager: true, nullable: true})
   city: City;
